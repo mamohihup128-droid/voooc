@@ -1,0 +1,25 @@
+name: Build VocalForge (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -A x64
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: VocalForge-Windows
+          path: |
+            build/VocalForge_artefacts/Release/VST3/
+            build/VocalForge_artefacts/Release/Standalone/
